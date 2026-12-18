@@ -49,7 +49,7 @@ jobs:
           cd /mnt/fox_14.1
           source build/envsetup.sh
           export ALLOW_MISSING_DEPENDENCIES=true
-          lunch twrp_ADVAN_MACHA-eng
+          lunch twrp_ADVAN_MACHA-ap2a-eng
           mka vendorbootimage
 
       - name: Upload Build Artifacts
