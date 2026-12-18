@@ -31,7 +31,9 @@ jobs:
         run: |
           git config --global user.name "cecearilmrizki-max"
           git config --global user.email "cecearilmrizki-max@https://github.com"
-          mkdir -p /mnt/OrangeFox_sync && cd /mnt/OrangeFox_sync
+          sudo mkdir -p /mnt/OrangeFox_sync /mnt/fox_14.1
+          sudo chown -R $USER:$USER /mnt/OrangeFox_sync /mnt/fox_14.1
+          cd /mnt/OrangeFox_sync
           SYNC_URL=$(printf "%s/%s/%s.git" "https://gitlab.com" "OrangeFox" "sync")
           git clone "$SYNC_URL"
           cd sync
