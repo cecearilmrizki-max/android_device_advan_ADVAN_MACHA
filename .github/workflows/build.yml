@@ -15,7 +15,7 @@ jobs:
       - name: Install Build Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y git curl python3 python-is-python3 build-essential zip unzip ccache bc bison flex libssl-dev libncurses5-dev libncursesw5-dev lz4 zstd cpio
+          sudo apt-get install -y git curl python3 python-is-python3 build-essential zip unzip ccache bc bison flex libssl-dev libncurses5-dev libncursesw5-dev lz4 zstd cpio repo
 
       - name: Configure Swap Space
         run: |
