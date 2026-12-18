@@ -19,29 +19,32 @@ jobs:
 
       - name: Configure Swap Space
         run: |
-          sudo fallocate -l 16G /swapfile
-          sudo chmod 600 /swapfile
-          sudo mkswap /swapfile
-          sudo swapon /swapfile
+          sudo swapoff -a || true
+          sudo rm -f /swapfile /mnt/swapfile
+          sudo fallocate -l 16G /mnt/swapfile
+          sudo chmod 600 /mnt/swapfile
+          sudo mkswap /mnt/swapfile
+          sudo swapon /mnt/swapfile
           free -h
 
       - name: Sync OrangeFox 14.1 Manifest
         run: |
           git config --global user.name "cecearilmrizki-max"
           git config --global user.email "cecearilmrizki-max@https://github.com"
-          mkdir -p ~/OrangeFox_sync && cd ~/OrangeFox_sync
-          git clone https://gitlab.com
+          mkdir -p /mnt/OrangeFox_sync && cd /mnt/OrangeFox_sync
+          SYNC_URL=$(printf "%s/%s/%s.git" "https://gitlab.com" "OrangeFox" "sync")
+          git clone "$SYNC_URL"
           cd sync
-          ./orangefox_sync.sh --branch 14.1 --path ~/fox_14.1
+          ./orangefox_sync.sh --branch 14.1 --path /mnt/fox_14.1
 
       - name: Clone Device Tree
         run: |
           DT_URL=$(printf "%s/%s/%s.git" "https://github.com" "cecearilmrizki-max" "android_device_advan_ADVAN_MACHA")
-          git clone "$DT_URL" ~/fox_14.1/device/advan/ADVAN_MACHA
+          git clone "$DT_URL" /mnt/fox_14.1/device/advan/ADVAN_MACHA
 
       - name: Compile OrangeFox
         run: |
-          cd ~/fox_14.1
+          cd /mnt/fox_14.1
           source build/envsetup.sh
           export ALLOW_MISSING_DEPENDENCIES=true
           lunch twrp_ADVAN_MACHA-eng
@@ -52,6 +55,6 @@ jobs:
         with:
           name: OrangeFox-ADVAN_MACHA
           path: |
-            ~/fox_14.1/out/target/product/ADVAN_MACHA/vendor_boot.img
-            ~/fox_14.1/out/target/product/ADVAN_MACHA/OrangeFox*.zip
+            /mnt/fox_14.1/out/target/product/ADVAN_MACHA/vendor_boot.img
+            /mnt/fox_14.1/out/target/product/ADVAN_MACHA/OrangeFox*.zip
           if-no-files-found: warn
